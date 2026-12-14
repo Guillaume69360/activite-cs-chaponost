@@ -379,6 +379,70 @@ tbody tr.total-row td{font-weight:700;background:#F6F2EA;border-top:2px solid va
   .kpi .num{font-size:26px;}
 }
 .menu-btn{display:none;}
+
+/* ---- Emplois par garde (matrice agents x domaines) ---- */
+.ge-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px;}
+.ge-tab{appearance:none;border:1px solid var(--line);background:#fff;border-radius:6px;padding:7px 12px 6px;cursor:pointer;font:inherit;color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;min-width:74px;line-height:1.15;}
+.ge-tab b{font-size:13px;font-weight:700;}
+.ge-tab small{font-size:10.5px;color:var(--muted);margin-top:2px;}
+.ge-tab.on{background:var(--ink);border-color:var(--ink);color:#fff;}
+.ge-tab.on small{color:#D9D2C6;}
+.ge-tab .ge-next{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--red);margin-top:3px;}
+.ge-tab.on .ge-next{color:#F2B8B3;}
+.ge-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:860px;}
+.ge-tab .gs{display:none;}
+.ge-mx{width:100%;border-collapse:collapse;font-size:12.5px;}
+.ge-mx th,.ge-mx td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle;}
+.ge-mx thead th{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;border-bottom:2px solid var(--ink);padding-bottom:6px;}
+.ge-mx th.ge-ag,.ge-mx td.ge-ag{text-align:left;padding-left:2px;}
+.ge-name{display:block;font-weight:700;color:var(--ink);line-height:1.2;}
+.ge-first{display:block;font-size:11.5px;color:var(--muted);line-height:1.25;}
+.ge-grade{display:inline-block;font-size:9.5px;font-weight:700;color:#fff;background:var(--ink);border-radius:20px;padding:1px 6px;margin-right:5px;vertical-align:1px;}
+.ge-spe{display:inline-block;font-size:9.5px;font-weight:700;color:#1F5A8A;background:#E6F0F8;border:1px solid #C5DAEC;border-radius:20px;padding:0 6px;margin-top:3px;}
+.ge-lv{display:inline-block;min-width:30px;padding:3px 5px;border-radius:4px;font-size:11px;font-weight:700;line-height:1.2;}
+.ge-lv.ca{background:var(--red);color:#fff;}
+.ge-lv.ce{background:var(--amber);color:#2B1C05;}
+.ge-lv.eq{background:#EFEAE1;color:var(--ink);border:1px solid #DCD4C6;}
+.ge-lv.as{background:#fff;color:var(--muted);border:1px dashed #C9C0B1;font-weight:600;}
+.ge-lv.pc{background:#3B4A5A;color:#fff;}
+.ge-lv.pb{background:#E4E9EE;color:#2E3B48;border:1px solid #CBD3DB;}
+.ge-none{color:#C9C0B1;}
+.ge-mx tfoot td{font-size:11.5px;color:var(--ink);background:#FBF8F2;font-weight:600;}
+.ge-mx tfoot td.ge-ag{font-weight:700;color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.3px;}
+.ge-mx tfoot td.zero{background:#FBE9E7;color:var(--red);font-weight:800;}
+.ge-alert{margin:10px 0 0;padding:8px 11px;border-radius:4px;background:#FBE9E7;border:1px solid #F1C6C1;color:var(--red-dark);font-size:12.5px;font-weight:600;}
+.ge-ok{margin:10px 0 0;font-size:12px;color:var(--green);font-weight:600;}
+.ge-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 0;font-size:11.5px;color:var(--muted);align-items:center;}
+.ge-legend span{display:inline-flex;align-items:center;gap:5px;}
+.ge-legend .ge-lv{min-width:0;}
+.ge-synth{margin-top:18px;}
+.ge-synth h4{font-size:12.5px;margin:0 0 2px;color:var(--ink);}
+.ge-synth .sub2{font-size:11.5px;color:var(--muted);margin-bottom:8px;}
+.ge-sy{width:100%;border-collapse:collapse;font-size:12.5px;}
+.ge-sy th,.ge-sy td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:center;}
+.ge-sy thead th{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;border-bottom:2px solid var(--ink);}
+.ge-sy td:first-child,.ge-sy th:first-child{text-align:left;}
+.ge-sy td.zero{background:#FBE9E7;color:var(--red);font-weight:800;}
+.ge-sy tr.cur td{background:#FBF3E7;}
+.ge-sy tr{cursor:pointer;}
+@media (max-width:620px){
+  .ge-tabs{flex-wrap:nowrap;gap:4px;}
+  .ge-tab{min-width:0;flex:1 1 0;padding:6px 4px;align-items:center;text-align:center;}
+  .ge-tab b{font-size:12px;}
+  .ge-tab small{font-size:10px;}
+  .ge-tab .ge-next{font-size:8.5px;letter-spacing:0;}
+  .ge-mx{font-size:12px;}
+  .ge-mx th,.ge-mx td{padding:7px 2px;}
+  .ge-lv{min-width:26px;padding:3px 3px;font-size:10.5px;}
+}
+@media (max-width:380px){
+  .ge-mx thead th,.ge-sy thead th{font-size:9.5px;letter-spacing:0;}
+  .ge-lv{min-width:22px;padding:3px 2px;font-size:10px;}
+  .ge-name{font-size:11.5px;}
+  .ge-grade{display:block;width:max-content;margin:0 0 2px;}
+  .ge-tab .gw{display:none;}
+  .ge-tab .gs{display:inline;}
+}
 </style>
 </head>
 <body>
@@ -905,7 +969,7 @@ tbody tr.total-row td{font-weight:700;background:#F6F2EA;border-top:2px solid va
 
       <div class="panel" style="margin-bottom:16px;">
         <h3>Emplois par garde</h3>
-        <div class="sub">Emplois collectivement couverts par les membres de chaque garde du dimanche</div>
+        <div class="sub">Pour chaque agent de la garde du dimanche, le niveau le plus élevé tenu dans chaque domaine</div>
         <div id="gardeEmploisList"></div>
       </div>
 
@@ -8975,26 +9039,138 @@ function downloadBase64File(base64, filename, mime){
   const sf = DATA.suivi_formations;
   if(!sf) return;
 
-  // Emplois par garde
+  // Emplois par garde : matrice agents x domaines
   const geWrap = document.getElementById('gardeEmploisList');
   if(DATA.garde_emplois && geWrap){
-    const eOrder = ["Chef d'agrès","Chef d'équipe","Équipier","Spécialités","Autres"];
-    geWrap.innerHTML = Object.entries(DATA.garde_emplois).map(([num, info]) => {
-      const byGroup = {};
-      Object.entries(info.emplois).forEach(([label, v]) => {
-        (byGroup[v.group] = byGroup[v.group] || []).push({label, ...v});
+    const DOM = [
+      {k:'INC',   t:'INC'},
+      {k:'SSUAP', t:'SSUAP'},
+      {k:'SR',    t:'SR'},
+      {k:'DIV',   t:'DIV'},
+      {k:'PERMIS',t:'Permis'}
+    ];
+    const RANK = {CA:3, CE:2, EQ:1, ASUP:0.5};
+    const esc = x => String(x).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    // Lecture d'un libellé d'emploi -> {dom, lv} ou null (spécialité)
+    const parse = lab => {
+      let m = lab.match(/^(EQ|CE|CA)\s+(INC|SSUAP|SR|DIV|ASUP)$/i);
+      if(m){
+        const lv = m[1].toUpperCase(), d = m[2].toUpperCase();
+        if(d === 'ASUP') return {dom:'SSUAP', lv:'ASUP'};
+        return {dom:d, lv};
+      }
+      m = lab.match(/^permis\s+([A-Z])\b/i);
+      if(m) return {dom:'PERMIS', lv:m[1].toUpperCase()};
+      return null;
+    };
+    const gardes = Object.keys(DATA.garde_emplois).sort((a,b)=>a-b);
+    const model = {};
+    gardes.forEach(g => {
+      const ag = new Map();
+      Object.entries(DATA.garde_emplois[g].emplois).forEach(([lab, e]) => {
+        e.membres.forEach(m => {
+          const key = m.nom;
+          if(!ag.has(key)) ag.set(key, {grade:m.grade, nom:m.nom, lv:{}, permis:new Set(), spe:[]});
+          const a = ag.get(key), p = parse(lab);
+          if(!p){ if(!a.spe.includes(lab)) a.spe.push(lab); return; }
+          if(p.dom === 'PERMIS'){ a.permis.add(p.lv); return; }
+          if(!a.lv[p.dom] || RANK[p.lv] > RANK[a.lv[p.dom]]) a.lv[p.dom] = p.lv;
+        });
       });
-      const body = eOrder.filter(g => byGroup[g]).map(g =>
-        `<div class="form-group-title">${g}</div><div class="form-badges">` +
-        byGroup[g].map(e => {
-          const names = e.membres.map(m => `${m.grade} ${m.nom}`).join(', ');
-          return `<div class="form-badge emploi-badge"><b>${e.label}</b><span>${names}</span></div>`;
-        }).join('') +
-        `</div>`
-      ).join('');
-      return `<details class="suivi-item"><summary><span class="garde-chip">Garde ${num}</span></summary>
-        <div class="suivi-body">${body}</div></details>`;
-    }).join('');
+      const agents = [...ag.values()];
+      const score = a => ['INC','SSUAP','SR','DIV'].reduce((s,d)=>s+(RANK[a.lv[d]]||0),0);
+      agents.sort((x,y) => score(y) - score(x));
+      const count = (d, lv) => agents.filter(a => a.lv[d] === lv).length;
+      const hab = d => agents.filter(a => a.lv[d] && a.lv[d] !== 'ASUP').length;
+      model[g] = {
+        agents,
+        ca:  {INC:count('INC','CA'), SSUAP:count('SSUAP','CA'), SR:count('SR','CA'), DIV:count('DIV','CA')},
+        ce:  {INC:count('INC','CE')},
+        hab: {INC:hab('INC'), SSUAP:hab('SSUAP'), SR:hab('SR'), DIV:hab('DIV')},
+        pc:  agents.filter(a => a.permis.has('C')).length,
+        pb:  agents.filter(a => a.permis.has('B') && !a.permis.has('C')).length
+      };
+    });
+
+    // Prochaine date de chaque garde, d'après le planning annuel
+    const today = new Date(); today.setHours(0,0,0,0);
+    const iso = today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+    const upcoming = (DATA.roster||[]).filter(r => r.date_sort >= iso).sort((a,b)=>a.date_sort<b.date_sort?-1:1);
+    const nextOf = {};
+    upcoming.forEach(r => { if(!nextOf[r.garde]) nextOf[r.garde] = r.date; });
+    const nextG = upcoming.length ? String(upcoming[0].garde) : gardes[0];
+    const short = d => d ? d.slice(0,5) : '';
+
+    const pill = (lv) => {
+      if(!lv) return '<span class="ge-none">—</span>';
+      const cls = {CA:'ca', CE:'ce', EQ:'eq', ASUP:'as'}[lv];
+      return `<span class="ge-lv ${cls}">${lv}</span>`;
+    };
+    const permisCell = set => {
+      if(!set.size) return '<span class="ge-none">—</span>';
+      return set.has('C') ? '<span class="ge-lv pc">C</span>' : '<span class="ge-lv pb">B</span>';
+    };
+    const footCell = (n, warn) => `<td class="${warn && n===0 ? 'zero':''}">${n}</td>`;
+
+    const renderGarde = g => {
+      const M = model[g];
+      const rows = M.agents.map(a => {
+        const parts = a.nom.split(' ');
+        const nom = parts.filter(p => p === p.toUpperCase()).join(' ') || a.nom;
+        const prenom = parts.filter(p => p !== p.toUpperCase()).join(' ');
+        const spe = a.spe.map(x => `<span class="ge-spe">${esc(x)}</span>`).join(' ');
+        return `<tr><td class="ge-ag"><span class="ge-name"><span class="ge-grade">${esc(a.grade)}</span>${esc(nom)}</span>`
+          + `<span class="ge-first">${esc(prenom)}</span>${spe}</td>`
+          + ['INC','SSUAP','SR','DIV'].map(d => `<td>${pill(a.lv[d])}</td>`).join('')
+          + `<td>${permisCell(a.permis)}</td></tr>`;
+      }).join('');
+      const foot =
+          `<tr><td class="ge-ag">Chefs d'agrès</td>${['INC','SSUAP','SR','DIV'].map(d=>footCell(M.ca[d],true)).join('')}<td></td></tr>`
+        + `<tr><td class="ge-ag">Chefs d'équipe</td>${footCell(M.ce.INC,false)}<td></td><td></td><td></td><td></td></tr>`
+        + `<tr><td class="ge-ag">Habilités</td>${['INC','SSUAP','SR','DIV'].map(d=>footCell(M.hab[d],true)).join('')}<td>${M.pc} C · ${M.pb} B</td></tr>`;
+      const manque = ['INC','SSUAP','SR','DIV'].filter(d => M.ca[d] === 0);
+      const alert = manque.length
+        ? `<div class="ge-alert">Aucun chef d'agrès ${manque.join(', ')} dans cette garde.</div>`
+        : `<div class="ge-ok">Au moins un chef d'agrès dans chaque domaine.</div>`;
+      return `<div class="ge-scroll"><table class="ge-mx"><thead><tr><th class="ge-ag">Agent (${M.agents.length})</th>`
+        + DOM.map(d => `<th>${d.t}</th>`).join('') + `</tr></thead><tbody>${rows}</tbody><tfoot>${foot}</tfoot></table></div>${alert}`;
+    };
+
+    const synth = () => {
+      const rows = gardes.map(g => {
+        const M = model[g];
+        return `<tr data-g="${g}"><td><b>G${g}</b></td><td>${M.agents.length}</td>`
+          + ['INC','SSUAP','SR','DIV'].map(d => `<td class="${M.ca[d]===0?'zero':''}">${M.ca[d]}</td>`).join('')
+          + `<td>${M.pc}</td></tr>`;
+      }).join('');
+      return `<div class="ge-synth"><h4>Comparaison des ${gardes.length} gardes</h4><div class="sub2">Nombre de chefs d'agrès (CA) par domaine et de permis C. Touchez une ligne pour afficher la garde.</div>`
+        + `<div class="ge-scroll"><table class="ge-sy"><thead><tr><th>Garde</th><th>Eff.</th><th>INC</th><th>SSUAP</th><th>SR</th><th>DIV</th><th>Perm. C</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+    };
+
+    const legend = `<div class="ge-legend"><span>${pill('CA')} chef d'agrès</span><span>${pill('CE')} chef d'équipe</span>`
+      + `<span>${pill('EQ')} équipier</span><span>${pill('ASUP')} équipier ASUP seul</span>`
+      + `<span><span class="ge-lv pc">C</span> permis C (CMOV CEP)</span><span><span class="ge-lv pb">B</span> permis B (CMOV TC) seul</span>`
+      + `<span><span class="ge-spe">FDFEN1</span> spécialité</span></div>`;
+
+    geWrap.innerHTML = `<div class="ge-tabs" role="tablist">`
+      + gardes.map(g => `<button type="button" class="ge-tab" role="tab" data-g="${g}" aria-label="Garde ${g}"><b><span class="gw">Garde </span><span class="gs">G</span>${g}</b>`
+          + (nextOf[g] ? `<small><span class="gw">dim. </span>${short(nextOf[g])}</small>` : '')
+          + (g === nextG ? `<span class="ge-next">Prochaine</span>` : '') + `</button>`).join('')
+      + `</div><div id="geBody"></div>${legend}${synth()}`;
+
+    const body = geWrap.querySelector('#geBody');
+    const show = g => {
+      body.innerHTML = renderGarde(g);
+      geWrap.querySelectorAll('.ge-tab').forEach(b => {
+        const on = b.dataset.g === g; b.classList.toggle('on', on); b.setAttribute('aria-selected', on);
+      });
+      geWrap.querySelectorAll('.ge-sy tr[data-g]').forEach(r => r.classList.toggle('cur', r.dataset.g === g));
+    };
+    geWrap.querySelectorAll('.ge-tab').forEach(b => b.addEventListener('click', () => show(b.dataset.g)));
+    geWrap.querySelectorAll('.ge-sy tr[data-g]').forEach(r => r.addEventListener('click', () => {
+      show(r.dataset.g); geWrap.scrollIntoView({behavior:'smooth', block:'start'});
+    }));
+    show(nextG);
   }
 
   const wrapE = document.getElementById('wrapEmplois');
