@@ -5471,12 +5471,7 @@ const DATA = {
    {
     "nom": "EXCOFFIER Gaspard",
     "grade": "SAP",
-    "emplois": [
-     {
-      "label": "EQ SSUAP",
-      "group": "Équipier"
-     }
-    ],
+    "emplois": [],
     "formations": [
      {
       "label": "FI SSUAP A / FI SSUAP B",
@@ -6684,7 +6679,7 @@ const DATA = {
   "emploi_coverage": [
    {
     "label": "EQ SSUAP",
-    "n": 32
+    "n": 31
    },
    {
     "label": "EQ DIV",
@@ -7032,10 +7027,6 @@ const DATA = {
       {
        "grade": "Sap",
        "nom": "BATARD Florent"
-      },
-      {
-       "grade": "Sap",
-       "nom": "EXCOFFIER Gaspard"
       }
      ]
     },
@@ -9076,6 +9067,15 @@ function downloadBase64File(base64, filename, mime){
           if(p.dom === 'PERMIS'){ a.permis.add(p.lv); return; }
           if(!a.lv[p.dom] || RANK[p.lv] > RANK[a.lv[p.dom]]) a.lv[p.dom] = p.lv;
         });
+      });
+      // Membres de la garde sans aucun emploi : affichés quand même (ligne vide)
+      const norm = x => String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+      const known = new Set([...ag.keys()].map(norm));
+      const sfNames = (DATA.suivi_formations && DATA.suivi_formations.agents || []).map(x => x.nom);
+      ((DATA.gardes_legend || {})[g] || []).forEach(m => {
+        if(known.has(norm(m.nom))) return;
+        const full = sfNames.find(n => norm(n) === norm(m.nom)) || m.nom;
+        ag.set(full, {grade:m.grade, nom:full, lv:{}, permis:new Set(), spe:[]});
       });
       const agents = [...ag.values()];
       const score = a => ['INC','SSUAP','SR','DIV'].reduce((s,d)=>s+(RANK[a.lv[d]]||0),0);
