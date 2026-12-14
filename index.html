@@ -9127,7 +9127,7 @@ function downloadBase64File(base64, filename, mime){
       const foot =
           `<tr><td class="ge-ag">Chefs d'agrès</td>${['INC','SSUAP','SR','DIV'].map(d=>footCell(M.ca[d],true)).join('')}<td></td></tr>`
         + `<tr><td class="ge-ag">Chefs d'équipe</td>${footCell(M.ce.INC,false)}<td></td><td></td><td></td><td></td></tr>`
-        + `<tr><td class="ge-ag">Habilités</td>${['INC','SSUAP','SR','DIV'].map(d=>footCell(M.hab[d],true)).join('')}<td>${M.pc} C · ${M.pb} B</td></tr>`;
+        + `<tr><td class="ge-ag">Total</td>${['INC','SSUAP','SR','DIV'].map(d=>footCell(M.hab[d],true)).join('')}<td>${M.pc} C · ${M.pb} B</td></tr>`;
       const manque = ['INC','SSUAP','SR','DIV'].filter(d => M.ca[d] === 0);
       const alert = manque.length
         ? `<div class="ge-alert">Aucun chef d'agrès ${manque.join(', ')} dans cette garde.</div>`
@@ -9148,7 +9148,7 @@ function downloadBase64File(base64, filename, mime){
     };
 
     const legend = `<div class="ge-legend"><span>${pill('CA')} chef d'agrès</span><span>${pill('CE')} chef d'équipe</span>`
-      + `<span>${pill('EQ')} équipier</span><span>${pill('ASUP')} équipier ASUP seul</span>`
+      + `<span>${pill('EQ')} équipier</span><span>${pill('ASUP')} équipier ASUP seul (non compté dans le total SSUAP)</span>`
       + `<span><span class="ge-lv pc">C</span> permis C (CMOV CEP)</span><span><span class="ge-lv pb">B</span> permis B (CMOV TC) seul</span>`
       + `<span><span class="ge-spe">FDFEN1</span> spécialité</span></div>`;
 
