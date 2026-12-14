@@ -403,7 +403,7 @@ tbody tr.total-row td{font-weight:700;background:#F6F2EA;border-top:2px solid va
 .ge-lv.ca{background:var(--red);color:#fff;}
 .ge-lv.ce{background:var(--amber);color:#2B1C05;}
 .ge-lv.eq{background:#EFEAE1;color:var(--ink);border:1px solid #DCD4C6;}
-.ge-lv.as{background:#fff;color:var(--muted);border:1px dashed #C9C0B1;font-weight:600;}
+.ge-asup{display:block;margin-top:3px;font-size:9px;font-weight:700;letter-spacing:.3px;color:#2F6B4F;}
 .ge-lv.pc{background:#3B4A5A;color:#fff;}
 .ge-lv.pb{background:#E4E9EE;color:#2E3B48;border:1px solid #CBD3DB;}
 .ge-none{color:#C9C0B1;}
@@ -9045,14 +9045,14 @@ function downloadBase64File(base64, filename, mime){
       {k:'DIV',   t:'DIV'},
       {k:'PERMIS',t:'Permis'}
     ];
-    const RANK = {CA:3, CE:2, EQ:1, ASUP:0.5};
+    const RANK = {CA:3, CE:2, EQ:1};
     const esc = x => String(x).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
     // Lecture d'un libellé d'emploi -> {dom, lv} ou null (spécialité)
     const parse = lab => {
       let m = lab.match(/^(EQ|CE|CA)\s+(INC|SSUAP|SR|DIV|ASUP)$/i);
       if(m){
         const lv = m[1].toUpperCase(), d = m[2].toUpperCase();
-        if(d === 'ASUP') return {dom:'SSUAP', lv:'ASUP'};
+        if(d === 'ASUP') return {dom:'ASUP', lv:'ASUP'};   // option en plus de l'équipier SSUAP
         return {dom:d, lv};
       }
       m = lab.match(/^permis\s+([A-Z])\b/i);
@@ -9070,6 +9070,7 @@ function downloadBase64File(base64, filename, mime){
           const a = ag.get(key), p = parse(lab);
           if(!p){ if(!a.spe.includes(lab)) a.spe.push(lab); return; }
           if(p.dom === 'PERMIS'){ a.permis.add(p.lv); return; }
+          if(p.dom === 'ASUP'){ a.asup = true; return; }
           if(!a.lv[p.dom] || RANK[p.lv] > RANK[a.lv[p.dom]]) a.lv[p.dom] = p.lv;
         });
       });
@@ -9086,7 +9087,7 @@ function downloadBase64File(base64, filename, mime){
       const score = a => ['INC','SSUAP','SR','DIV'].reduce((s,d)=>s+(RANK[a.lv[d]]||0),0);
       agents.sort((x,y) => score(y) - score(x));
       const count = (d, lv) => agents.filter(a => a.lv[d] === lv).length;
-      const hab = d => agents.filter(a => a.lv[d] && a.lv[d] !== 'ASUP').length;
+      const hab = d => agents.filter(a => a.lv[d]).length;
       model[g] = {
         agents,
         ca:  {INC:count('INC','CA'), SSUAP:count('SSUAP','CA'), SR:count('SR','CA'), DIV:count('DIV','CA')},
@@ -9108,7 +9109,7 @@ function downloadBase64File(base64, filename, mime){
 
     const pill = (lv) => {
       if(!lv) return '<span class="ge-none">—</span>';
-      const cls = {CA:'ca', CE:'ce', EQ:'eq', ASUP:'as'}[lv];
+      const cls = {CA:'ca', CE:'ce', EQ:'eq'}[lv];
       return `<span class="ge-lv ${cls}">${lv}</span>`;
     };
     const permisCell = set => {
@@ -9126,7 +9127,7 @@ function downloadBase64File(base64, filename, mime){
         const spe = a.spe.map(x => `<span class="ge-spe">${esc(x)}</span>`).join(' ');
         return `<tr><td class="ge-ag"><span class="ge-name"><span class="ge-grade">${esc(a.grade)}</span>${esc(nom)}</span>`
           + `<span class="ge-first">${esc(prenom)}</span>${spe}</td>`
-          + ['INC','SSUAP','SR','DIV'].map(d => `<td>${pill(a.lv[d])}</td>`).join('')
+          + ['INC','SSUAP','SR','DIV'].map(d => `<td>${pill(a.lv[d])}${d==='SSUAP' && a.asup ? '<span class="ge-asup">ASUP</span>' : ''}</td>`).join('')
           + `<td>${permisCell(a.permis)}</td></tr>`;
       }).join('');
       const foot =
@@ -9153,7 +9154,7 @@ function downloadBase64File(base64, filename, mime){
     };
 
     const legend = `<div class="ge-legend"><span>${pill('CA')} chef d'agrès</span><span>${pill('CE')} chef d'équipe</span>`
-      + `<span>${pill('EQ')} équipier</span><span>${pill('ASUP')} équipier ASUP seul (non compté dans le total SSUAP)</span>`
+      + `<span>${pill('EQ')} équipier</span><span><span class="ge-lv eq">EQ</span><span class="ge-asup" style="display:inline">ASUP</span> équipier SSUAP avec l'option ASUP</span>`
       + `<span><span class="ge-lv pc">C</span> permis C (CMOV CEP)</span><span><span class="ge-lv pb">B</span> permis B (CMOV TC) seul</span>`
       + `<span><span class="ge-spe">FDFEN1</span> spécialité</span></div>`;
 
