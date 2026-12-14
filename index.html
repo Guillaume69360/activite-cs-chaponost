@@ -9127,7 +9127,7 @@ function downloadBase64File(base64, filename, mime){
         const spe = a.spe.map(x => `<span class="ge-spe">${esc(x)}</span>`).join(' ');
         return `<tr><td class="ge-ag"><span class="ge-name"><span class="ge-grade">${esc(a.grade)}</span>${esc(nom)}</span>`
           + `<span class="ge-first">${esc(prenom)}</span>${spe}</td>`
-          + ['INC','SSUAP','SR','DIV'].map(d => `<td>${pill(a.lv[d])}${d==='SSUAP' && a.asup ? '<span class="ge-asup">ASUP</span>' : ''}</td>`).join('')
+          + ['INC','SSUAP','SR','DIV'].map(d => `<td>${pill(a.lv[d])}${d==='SSUAP' && a.asup ? '<span class="ge-asup">ASUP1</span>' : ''}</td>`).join('')
           + `<td>${permisCell(a.permis)}</td></tr>`;
       }).join('');
       const foot =
@@ -9154,7 +9154,7 @@ function downloadBase64File(base64, filename, mime){
     };
 
     const legend = `<div class="ge-legend"><span>${pill('CA')} chef d'agrès</span><span>${pill('CE')} chef d'équipe</span>`
-      + `<span>${pill('EQ')} équipier</span><span><span class="ge-lv eq">EQ</span><span class="ge-asup" style="display:inline">ASUP</span> équipier SSUAP avec l'option ASUP</span>`
+      + `<span>${pill('EQ')} équipier</span><span><span class="ge-lv eq">EQ</span><span class="ge-asup" style="display:inline">ASUP1</span> équipier SSUAP et ASUP1</span>`
       + `<span><span class="ge-lv pc">C</span> permis C (CMOV CEP)</span><span><span class="ge-lv pb">B</span> permis B (CMOV TC) seul</span>`
       + `<span><span class="ge-spe">FDFEN1</span> spécialité</span></div>`;
 
