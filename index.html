@@ -782,10 +782,33 @@ tbody tr.total-row td{font-weight:700;background:#F6F2EA;border-top:2px solid va
         <h3 style="margin:0 0 4px;">Contacter l'adjoint au chef de centre</h3>
         <p style="margin:0 0 12px;font-size:13.5px;">Ltn Guillaume Gaubicher — demande d'entretien ou de formation par mail.</p>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <a class="doc-btn" style="text-decoration:none;" href="mailto:guillaume.gaubicher@sdmis.fr?subject=Demande%20d%27entretien&body=Bonjour%20Guillaume%2C%0A%0AJe%20souhaiterais%20un%20entretien.%0A%0ANom%20et%20pr%C3%A9nom%20%3A%0AMotif%20%3A%0ADisponibilit%C3%A9s%20%3A%0A%0ACordialement%2C%0A">✉ Demander un entretien</a>
-          <a class="doc-btn" style="text-decoration:none;" href="mailto:guillaume.gaubicher@sdmis.fr?subject=Demande%20de%20formation&body=Bonjour%20Guillaume%2C%0A%0AJe%20souhaiterais%20suivre%20une%20formation.%0A%0ANom%20et%20pr%C3%A9nom%20%3A%0AFormation%20souhait%C3%A9e%20%3A%0AP%C3%A9riode%20souhait%C3%A9e%20%3A%0A%0ACordialement%2C%0A">✉ Demander une formation</a>
+          <a class="doc-btn js-mail" style="text-decoration:none;" href="#" data-k="entretien">✉ Demander un entretien</a>
+          <a class="doc-btn js-mail" style="text-decoration:none;" href="#" data-k="formation">✉ Demander une formation</a>
         </div>
-        <p class="foot-note" style="margin-top:10px;">Le bouton ouvre votre messagerie avec un mail prérempli à compléter. Adresse : <a style="color:inherit;font-weight:600;" href="mailto:guillaume.gaubicher@sdmis.fr">guillaume.gaubicher@sdmis.fr</a></p>
+        <p class="foot-note" style="margin-top:10px;">Le bouton ouvre votre messagerie avec un mail prérempli à compléter. Rien ne s'ouvre ? <a href="#" id="mailShow" style="color:inherit;font-weight:600;">Afficher l'adresse</a><span id="mailAddr" style="font-weight:600;"></span></p>
+        <script>
+        (function(){
+          // Adresse assemblée uniquement au clic : elle n'apparaît pas en clair dans la page.
+          var adr = function(){ return ['guillaume','gaubicher'].join('.') + String.fromCharCode(64) + ['sdmis','fr'].join('.'); };
+          var T = {
+            entretien: ["Demande d'entretien", "Bonjour Guillaume,\n\nJe souhaiterais un entretien.\n\nNom et prénom :\nMotif :\nDisponibilités :\n\nCordialement,\n"],
+            formation: ["Demande de formation", "Bonjour Guillaume,\n\nJe souhaiterais suivre une formation.\n\nNom et prénom :\nFormation souhaitée :\nPériode souhaitée :\n\nCordialement,\n"]
+          };
+          document.querySelectorAll('.js-mail').forEach(function(btn){
+            btn.addEventListener('click', function(e){
+              e.preventDefault();
+              var t = T[btn.dataset.k];
+              window.location.href = 'mailto:' + adr() + '?subject=' + encodeURIComponent(t[0]) + '&body=' + encodeURIComponent(t[1]);
+            });
+          });
+          var sh = document.getElementById('mailShow');
+          sh.addEventListener('click', function(e){
+            e.preventDefault();
+            sh.style.display = 'none';
+            document.getElementById('mailAddr').textContent = adr();
+          });
+        })();
+        </script>
       </div>
     </section>
 
